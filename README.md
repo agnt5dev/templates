@@ -62,6 +62,7 @@ agnt5 run <workflow-name> --input '{"key": "value"}'
 | `tutor_agent` | Python, TypeScript, Go | Multi-subject tutor with specialized handoffs |
 | `hitl_deep_research` | Python, TypeScript, Go | Research pipeline with a human-in-the-loop approval gate |
 | `mcp-server` | Python, TypeScript | MCP server for Claude, ChatGPT and Cursor: a function, a workflow and an agent published as tools |
+| `aeo-prompt-analyzer` | Python | MCP server that audits how OpenAI, Claude and Gemini mention, cite and recommend your brand versus competitors |
 
 See [`templates.json`](templates.json) for the authoritative manifest.
 

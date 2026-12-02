@@ -1,0 +1,35 @@
+[project]
+name = "aeo-prompt-analyzer"
+version = "0.1.0"
+description = "AEO Prompt Analyzer: audit how OpenAI, Claude and Gemini mention, cite and recommend your brand, as an AGNT5 MCP server"
+authors = [
+    { name = "AGNT5 Devs", email = "devs@agnt5.com" }
+]
+dependencies = [
+    "agnt5~=0.16.2",
+    "pydantic>=2.7",
+]
+readme = "README.md"
+requires-python = ">=3.11"
+keywords = ["agnt5", "mcp", "aeo", "geo", "ai-visibility", "gtm"]
+classifiers = [
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
+
+[project.urls]
+Homepage = "https://github.com/agnt5/agnt5"
+Documentation = "https://docs.agnt5.com"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.metadata]
+allow-direct-references = true
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/aeo_analyzer"]

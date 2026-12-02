@@ -153,6 +153,18 @@
         }
       }
     },
+    "aeo-prompt-analyzer": {
+      "title": "AEO Prompt Analyzer",
+      "description": "MCP server that audits how OpenAI, Claude and Gemini mention, cite and recommend your brand versus competitors",
+      "category": "Research & Analysis",
+      "capabilities": ["mcp", "workflows", "functions", "integrations"],
+      "languages": {
+        "python": {
+          "latest": "v0.1.0",
+          "versions": ["v0.1.0"]
+        }
+      }
+    },
     "mcp-server": {
       "title": "MCP Server",
       "description": "MCP server for Claude, ChatGPT and Cursor: a function, a workflow and an agent published as tools",
