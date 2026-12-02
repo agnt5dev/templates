@@ -22,6 +22,7 @@ Starter templates for building durable AI agents with the [AGNT5 Python SDK](htt
 | [`travel_booking_customer_service`](travel_booking_customer_service/) | Multi-agent travel booking assistant |
 | [`tutor_agent`](tutor_agent/) | Multi-subject tutor with specialized handoffs |
 | [`hitl_deep_research`](hitl_deep_research/) | Research pipeline with a human-in-the-loop approval gate |
+| [`aeo-prompt-analyzer`](aeo-prompt-analyzer/) | MCP server that audits how AI assistants mention, cite and recommend your brand |
 
 Not published — internal samples that the sync skips:
 

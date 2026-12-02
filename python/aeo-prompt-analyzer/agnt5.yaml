@@ -1,0 +1,13 @@
+name: aeo-prompt-analyzer
+language: python
+language_version: ">=3.11"
+environment: dev
+worker:
+  command: "uv run --no-sync python app.py"
+
+# The MCP servers this project publishes (defined in src/aeo_analyzer/server.py).
+# Naming it here lets `agnt5 deploy` warn when a deploy didn't publish it, and
+# `agnt5 mcp connect` / `agnt5 mcp check` pick it without a name.
+mcp:
+  servers:
+    - name: aeo
