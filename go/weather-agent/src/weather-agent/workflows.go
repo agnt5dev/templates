@@ -2,8 +2,6 @@
 package weather_agent
 
 import (
-	"context"
-
 	"github.com/agnt5dev/sdk-go/agnt5"
 )
 
@@ -13,12 +11,11 @@ type GetWeatherInput struct {
 
 // GetWeatherWorkflow fetches weather data for a location.
 func GetWeatherWorkflow(ctx *agnt5.Context, in GetWeatherInput) (WeatherData, error) {
-	// agnt5.Task rather than agnt5.Step: both checkpoint the result, but Task
-	// takes the registered function directly and emits function.started /
-	// function.completed around it, so the fetch renders as its own Function
-	// node in Studio instead of an anonymous step.
-	weather, err := agnt5.Task(ctx, "get_weather_data",
-		GetWeatherDataInput{Location: in.Location}, GetWeatherData)
+	// The step is named after the registered function it calls, so it
+	// checkpoints the fetch and uses that function's retry policy.
+	weather, err := agnt5.Step(ctx, "get_weather_data", func(stepCtx *agnt5.Context) (WeatherData, error) {
+		return GetWeatherData(stepCtx, GetWeatherDataInput{Location: in.Location})
+	})
 	if err != nil {
 		return WeatherData{}, err
 	}
@@ -55,7 +52,7 @@ func GetWeatherInteractiveWorkflow(ctx *agnt5.Context, in GetWeatherInteractiveI
 	// Wrapped in a Step so the model call is checkpointed: without it a worker
 	// restart between here and the conversation.Append calls below would re-run
 	// the whole agent turn, paying for the tokens twice.
-	result, err := agnt5.Step(ctx, "weather_agent_turn", func(context.Context) (agnt5.AgentResult, error) {
+	result, err := agnt5.Step(ctx, "weather_agent_turn", func(*agnt5.Context) (agnt5.AgentResult, error) {
 		return WeatherAgent.Run(ctx, agnt5.AgentInput{Messages: messages, Message: in.Message})
 	})
 	if err != nil {
@@ -68,7 +65,7 @@ func GetWeatherInteractiveWorkflow(ctx *agnt5.Context, in GetWeatherInteractiveI
 	// is journaled, would otherwise write the user message a second time
 	// (AGNT5-1160). The history is read back and only what is missing is
 	// appended, so any number of replays converge on one user/assistant pair.
-	if _, err := agnt5.Step(ctx, "record_weather_agent_turn", func(context.Context) (struct{}, error) {
+	if _, err := agnt5.Step(ctx, "record_weather_agent_turn", func(*agnt5.Context) (struct{}, error) {
 		return struct{}{}, recordTurn(ctx, conversation, in.Message, result.Response)
 	}); err != nil {
 		return GetWeatherInteractiveOutput{}, err

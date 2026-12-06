@@ -11,7 +11,6 @@
 package coding_agent
 
 import (
-	"context"
 	"fmt"
 	"sort"
 
@@ -42,7 +41,7 @@ func CodingAgentWorkflow(ctx *agnt5.Context, in CodingAgentInput, model agnt5.La
 	ctx.Logger().Info("Task", "description", truncate(taskDescription, 100), "max_retries", maxRetries)
 
 	ctx.Logger().Info("STEP 1: PLANNING")
-	plan, err := agnt5.Step(ctx, "planner", func(context.Context) (Plan, error) {
+	plan, err := agnt5.Step(ctx, "planner", func(*agnt5.Context) (Plan, error) {
 		return plannerNode(ctx, model, taskDescription)
 	})
 	if err != nil {
@@ -65,7 +64,7 @@ func CodingAgentWorkflow(ctx *agnt5.Context, in CodingAgentInput, model agnt5.La
 
 		if iteration == 0 {
 			ctx.Logger().Info("Generating test suite first")
-			testResult, err := agnt5.Step(ctx, "test_generator", func(context.Context) (GeneratedCode, error) {
+			testResult, err := agnt5.Step(ctx, "test_generator", func(*agnt5.Context) (GeneratedCode, error) {
 				return testGeneratorNode(ctx, model, taskDescription, plan.TestPlan)
 			})
 			if err != nil {
@@ -74,7 +73,7 @@ func CodingAgentWorkflow(ctx *agnt5.Context, in CodingAgentInput, model agnt5.La
 			generatedTests = testResult.Code
 
 			ctx.Logger().Info("Generating implementation (guided by tests)")
-			codeResult, err := agnt5.Step(ctx, "code_generator", func(context.Context) (GeneratedCode, error) {
+			codeResult, err := agnt5.Step(ctx, "code_generator", func(*agnt5.Context) (GeneratedCode, error) {
 				return codeGeneratorNode(ctx, model, codeGenInput{
 					TaskDescription: taskDescription, DevPlan: plan.DevPlan,
 					ExecutionStatus: "initial", GeneratedTests: generatedTests,
@@ -86,7 +85,7 @@ func CodingAgentWorkflow(ctx *agnt5.Context, in CodingAgentInput, model agnt5.La
 			generatedCode = codeResult.Code
 		} else {
 			ctx.Logger().Info("Fixing code based on test failures")
-			analysis, err := agnt5.Step(ctx, "error_analyzer", func(context.Context) (ErrorAnalysis, error) {
+			analysis, err := agnt5.Step(ctx, "error_analyzer", func(*agnt5.Context) (ErrorAnalysis, error) {
 				return errorAnalyzerNode(ctx, model, taskDescription, plan.DevPlan, generatedCode, generatedTests, errorLogs)
 			})
 			if err != nil {
@@ -101,7 +100,7 @@ func CodingAgentWorkflow(ctx *agnt5.Context, in CodingAgentInput, model agnt5.La
 			switch {
 			case len(analysis.InvalidTests) > 0 && testRepairs < maxTestRepairs:
 				ctx.Logger().Info("Correcting tests that contradict the task")
-				repair, err := agnt5.Step(ctx, "test_repair", func(context.Context) (TestRepair, error) {
+				repair, err := agnt5.Step(ctx, "test_repair", func(*agnt5.Context) (TestRepair, error) {
 					return testRepairNode(ctx, model, taskDescription, generatedTests, analysis.InvalidTests)
 				})
 				if err != nil {
@@ -134,7 +133,7 @@ func CodingAgentWorkflow(ctx *agnt5.Context, in CodingAgentInput, model agnt5.La
 				// may already be right, so re-run before changing it.
 				ctx.Logger().Info("All failures were in the tests; re-running without changing the code")
 			} else {
-				codeResult, err := agnt5.Step(ctx, "code_generator", func(context.Context) (GeneratedCode, error) {
+				codeResult, err := agnt5.Step(ctx, "code_generator", func(*agnt5.Context) (GeneratedCode, error) {
 					return codeGeneratorNode(ctx, model, codeGenInput{
 						TaskDescription: taskDescription, DevPlan: plan.DevPlan,
 						ExecutionStatus: executionStatus, GeneratedCode: generatedCode,
@@ -149,7 +148,7 @@ func CodingAgentWorkflow(ctx *agnt5.Context, in CodingAgentInput, model agnt5.La
 		}
 
 		ctx.Logger().Info("STEP 3: CODE SYNC")
-		syncResult, err := agnt5.Step(ctx, "code_sync", func(context.Context) (SyncResult, error) {
+		syncResult, err := agnt5.Step(ctx, "code_sync", func(*agnt5.Context) (SyncResult, error) {
 			return codeSyncNode(ctx, e2b, generatedCode, generatedTests, sandboxID)
 		})
 		if err != nil {
@@ -172,14 +171,14 @@ func CodingAgentWorkflow(ctx *agnt5.Context, in CodingAgentInput, model agnt5.La
 			ctx.Logger().Info("Synced to sandbox", "sandbox_id", sandboxID)
 
 			ctx.Logger().Info("STEP 4: DEPENDENCY INSTALLATION")
-			if _, err := agnt5.Step(ctx, "install_deps", func(context.Context) (bool, error) {
+			if _, err := agnt5.Step(ctx, "install_deps", func(*agnt5.Context) (bool, error) {
 				return true, installDepsNode(ctx, e2b, generatedCode, sandboxID)
 			}); err != nil {
 				return failedResult(ctx, taskDescription, iteration+1, generatedCode, generatedTests, sandboxID, fmt.Sprintf("Dependency install failed: %v", err)), nil
 			}
 
 			ctx.Logger().Info("STEP 5: TEST EXECUTION")
-			execResult, err := agnt5.Step(ctx, "code_executor", func(context.Context) (ExecutionResult, error) {
+			execResult, err := agnt5.Step(ctx, "code_executor", func(*agnt5.Context) (ExecutionResult, error) {
 				return codeExecutorNode(ctx, e2b, sandboxID)
 			})
 			if err != nil {
@@ -199,7 +198,7 @@ func CodingAgentWorkflow(ctx *agnt5.Context, in CodingAgentInput, model agnt5.La
 			}
 			ctx.Logger().Info("STEP 7: DOCUMENTATION")
 
-			finalResult, err := agnt5.Step(ctx, "final_response", func(context.Context) (FinalResponse, error) {
+			finalResult, err := agnt5.Step(ctx, "final_response", func(*agnt5.Context) (FinalResponse, error) {
 				return finalResponseNode(ctx, model, taskDescription, generatedCode)
 			})
 			if err != nil {
