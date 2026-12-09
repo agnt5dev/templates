@@ -3,10 +3,10 @@
 //
 // Every stage is exposed twice: an unexported helper holding the prompt and
 // agent call, and an exported `func(*agnt5.Context, In) (Out, error)` wrapper
-// with a typed input struct. The wrapper is the shape both agnt5.RegisterFunction
-// (main.go) and agnt5.Task (workflows.go) require, so each stage shows up as a
-// real Function component — independently invocable, retryable, and rendered as
-// its own node in Studio traces, matching the Python and TypeScript siblings.
+// with a typed input struct. The wrapper is the shape agnt5.RegisterFunction (main.go)
+// requires, so each stage is a real Function component, independently invocable
+// and retryable, and the workflow (workflows.go) calls it from a step named after
+// it, so the step uses that function's retry policy.
 package hitl_deep_research
 
 import (

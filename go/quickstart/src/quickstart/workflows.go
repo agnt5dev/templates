@@ -36,12 +36,11 @@ func DigestWorkflow(ctx *agnt5.Context, in DigestInput) (DigestOutput, error) {
 
 	// 1. One checkpoint: pull the IDs.
 	//
-	// agnt5.Task rather than agnt5.Step: both checkpoint the result, but Task
-	// takes a registered function directly and emits function.started /
-	// function.completed around it, so the stage renders as its own Function
-	// node in Studio instead of an anonymous step.
-	ids, err := agnt5.Task(ctx, "fetch_top_ids",
-		FetchTopIDsInput{Limit: limit}, FetchTopIDsFunction)
+	// The step is named after the registered function it calls, so it uses
+	// that function's retry policy.
+	ids, err := agnt5.Step(ctx, "fetch_top_ids", func(stepCtx *agnt5.Context) ([]int, error) {
+		return FetchTopIDsFunction(stepCtx, FetchTopIDsInput{Limit: limit})
+	})
 	if err != nil {
 		return DigestOutput{}, err
 	}
@@ -49,9 +48,9 @@ func DigestWorkflow(ctx *agnt5.Context, in DigestInput) (DigestOutput, error) {
 	// 2. Fan out: fetch every story concurrently, checkpointed as one Step.
 	//    A worker restart re-runs this whole step, not just the missing
 	//    stories. For one checkpoint per story, as the Python and TypeScript
-	//    quickstarts have, call agnt5.TaskWithKey per story from the
+	//    quickstarts have, call agnt5.StepWithKey per story from the
 	//    goroutines, keyed by the story ID.
-	stories, err := agnt5.Step(ctx, "fetch_stories", func(c context.Context) ([]Story, error) {
+	stories, err := agnt5.Step(ctx, "fetch_stories", func(c *agnt5.Context) ([]Story, error) {
 		return fetchAllStories(c, ids)
 	})
 	if err != nil {
@@ -61,7 +60,7 @@ func DigestWorkflow(ctx *agnt5.Context, in DigestInput) (DigestOutput, error) {
 	// 3. Fan out again on summarization, also checkpointed as one Step. Each
 	//    goroutine's agent call goes through the same ctx, so the model
 	//    calls are recorded as part of this step's result.
-	summaries, err := agnt5.Step(ctx, "summarize_stories", func(context.Context) ([]SummarizedStory, error) {
+	summaries, err := agnt5.Step(ctx, "summarize_stories", func(*agnt5.Context) ([]SummarizedStory, error) {
 		return summarizeAllStories(ctx, stories)
 	})
 	if err != nil {
@@ -69,8 +68,9 @@ func DigestWorkflow(ctx *agnt5.Context, in DigestInput) (DigestOutput, error) {
 	}
 
 	// 4. Combine. One last checkpoint, then return.
-	return agnt5.Task(ctx, "assemble_digest",
-		AssembleDigestInput{Summaries: summaries}, AssembleDigestFunction)
+	return agnt5.Step(ctx, "assemble_digest", func(stepCtx *agnt5.Context) (DigestOutput, error) {
+		return AssembleDigestFunction(stepCtx, AssembleDigestInput{Summaries: summaries})
+	})
 }
 
 func fetchAllStories(ctx context.Context, ids []int) ([]Story, error) {

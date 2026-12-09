@@ -1,7 +1,7 @@
 """The `aeo` MCP server: which components MCP clients (Claude, ChatGPT,
 Cursor, Codex, ...) see as tools.
 
-A deploy serves it at https://api.agnt5.com/mcp/{project}/{env}/aeo, and
+A connected worker serves it at https://api.agnt5.com/mcp/{project}/{env}/aeo, and
 `agnt5 dev` at a dev URL only you can sign in to. Clients sign in with AGNT5;
 every tool call runs as a durable AGNT5 run you can open in Studio.
 

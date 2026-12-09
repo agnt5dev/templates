@@ -3,7 +3,6 @@
 package code_reviewer
 
 import (
-	"context"
 	"fmt"
 	"os"
 	"path/filepath"
@@ -60,7 +59,7 @@ func CodeReviewerWorkflow(ctx *agnt5.Context, in CodeReviewInput, model agnt5.La
 		ContextSummary string `json:"context_summary"`
 		PRData         PRData `json:"pr_data"`
 	}
-	step1, err := agnt5.Step(ctx, "build_context_and_fetch_pr", func(context.Context) (step1Result, error) {
+	step1, err := agnt5.Step(ctx, "build_context_and_fetch_pr", func(*agnt5.Context) (step1Result, error) {
 		var contextSummary string
 		var prData PRData
 		var contextErr, fetchErr error
@@ -108,7 +107,7 @@ func CodeReviewerWorkflow(ctx *agnt5.Context, in CodeReviewInput, model agnt5.La
 
 	// ── Step 2: Tech stack detection ────────────────────────────────────────
 	ctx.Logger().Info("Step 2/4: Detecting tech stack")
-	techStack, err := agnt5.Step(ctx, "detect_tech_stack", func(context.Context) (TechStack, error) {
+	techStack, err := agnt5.Step(ctx, "detect_tech_stack", func(*agnt5.Context) (TechStack, error) {
 		return detectTechStackNode(ctx, prData.Files)
 	})
 	if err != nil {
@@ -134,7 +133,7 @@ func CodeReviewerWorkflow(ctx *agnt5.Context, in CodeReviewInput, model agnt5.La
 		FileReviews    []FileReview   `json:"file_reviews"`
 		SecurityReview SecurityReview `json:"security_review"`
 	}
-	step3, err := agnt5.Step(ctx, "review_files_and_security", func(context.Context) (step3Result, error) {
+	step3, err := agnt5.Step(ctx, "review_files_and_security", func(*agnt5.Context) (step3Result, error) {
 		fileReviews := make([]FileReview, len(reviewableFiles))
 		fileErrs := make([]error, len(reviewableFiles))
 		var securityReview SecurityReview
@@ -211,7 +210,7 @@ func CodeReviewerWorkflow(ctx *agnt5.Context, in CodeReviewInput, model agnt5.La
 	// Checkpointed: this prompt carries every per-file finding plus the whole
 	// security review, so it is the most expensive single model call in the
 	// workflow. A restart after it completes must not pay for it twice.
-	report, err := agnt5.Step(ctx, "synthesize_report", func(context.Context) (string, error) {
+	report, err := agnt5.Step(ctx, "synthesize_report", func(*agnt5.Context) (string, error) {
 		result, err := ReviewerAgent.Run(ctx, agnt5.AgentInput{Message: synthesisMessage})
 		if err != nil {
 			return "", err
@@ -224,7 +223,7 @@ func CodeReviewerWorkflow(ctx *agnt5.Context, in CodeReviewInput, model agnt5.La
 
 	// Writing the report file is a side effect, so it goes through a Step too —
 	// a bare os.WriteFile in the workflow body would re-run on every replay.
-	reportFile, err := agnt5.Step(ctx, "save_report", func(context.Context) (string, error) {
+	reportFile, err := agnt5.Step(ctx, "save_report", func(*agnt5.Context) (string, error) {
 		return saveReport(ctx, in.PRURL, in.TicketURL, report, fileReviews, fileCount, securityReview, severityCounts), nil
 	})
 	if err != nil {

@@ -19,7 +19,7 @@ without paying for an answer twice.
 
 ## Example result
 
-A real audit, 2 prompts × 2 models × 2 samples, run on a production deployment:
+A real audit, 2 prompts × 2 models × 2 samples:
 
 | Brand | Mention rate | Share of voice | Citation rate | Avg rank | gpt-6-luna | claude-sonnet-5-5 |
 |---|---|---|---|---|---|---|
@@ -125,26 +125,35 @@ agnt5 run workflow run_aeo_audit --timeout 15m -i '{
 }'
 ```
 
-### 3. Deploy it
+### 3. Run your worker
 
-Store a secret for each provider you use, then deploy:
+To serve clients beyond your own machine, run the worker on a host you
+choose, such as Railway or a server of your own. The worker connects out to
+AGNT5, which serves the MCP server's URL, so the host needs no public URL or
+open port.
 
-```bash
-agnt5 secrets set --name OPENAI_API_KEY --type api_key
-agnt5 secrets set --name ANTHROPIC_API_KEY --type api_key
-agnt5 secrets set --name GEMINI_API_KEY --type api_key
-agnt5 deploy --env production
-```
+1. In Studio, open the project's **Settings → Environments**. Open an
+   environment's **⋯** menu, choose **Run your own workers**, select
+   **Connect**, then **Create key** and copy the key.
+2. On your host, set:
+   - `AGNT5_ENVIRONMENT` to the environment's name.
+   - `AGNT5_API_KEY_FILE` to the path of a file that holds only the key.
+     Keep the key in your host's secret settings, not in the code.
+   - `OPENAI_API_KEY`, `ANTHROPIC_API_KEY` and `GEMINI_API_KEY`, for the
+     providers you use, in the host's secret settings too.
+3. Install the dependencies with `uv sync`, start the worker with
+   `uv run python app.py`, and keep it running. It shows on the project's
+   **Workers** page once it connects.
 
-The deploy prints the server's URL:
+[Run workers on your own host](https://agnt5.com/docs/run/self-hosted-workers)
+covers each setting, and [Run workers on Railway](https://agnt5.com/docs/integrations/railway-workers)
+walks through one host.
 
-```
-MCP servers in production:
-  aeo  https://api.agnt5.com/mcp/<project-ref>/production/aeo
-```
+Once the worker connects, `agnt5 mcp list --env <environment>` prints the
+server's URL, `https://api.agnt5.com/mcp/<project>/<environment>/aeo`.
 
-Providers without a key are skipped. A deployment with only OpenAI and
-Anthropic keys audits those two, and the report says Gemini was skipped.
+Providers without a key are skipped. A worker with only OpenAI and Anthropic
+keys audits those two, and the report says Gemini was skipped.
 
 ## Connect a client
 
@@ -155,14 +164,14 @@ runs as a durable run you can open in AGNT5 Studio.
 |---|---|
 | claude.ai | Settings → Connectors → Add custom connector → paste the URL → sign in |
 | ChatGPT | Settings → Apps & Connectors → add a connector with the URL → sign in |
-| Claude Code | `agnt5 mcp connect aeo --env production --client claude-code`, then `/mcp` → `aeo` → sign in |
-| Cursor, VS Code, Codex | `agnt5 mcp connect aeo --env production --client cursor` (or `vscode`, `codex`) |
+| Claude Code | `agnt5 mcp connect aeo --env <environment> --client claude-code`, then `/mcp` → `aeo` → sign in |
+| Cursor, VS Code, Codex | `agnt5 mcp connect aeo --env <environment> --client cursor` (or `vscode`, `codex`) |
 
 To connect a client to your local worker instead, use `--dev` in place of
-`--env production`. Only you can sign in to a dev server.
+`--env <environment>`. Only you can sign in to a dev server.
 
-If a client can't connect, `agnt5 mcp check aeo --env production` probes the
-server the way a client does and names the step that fails.
+If a client can't connect, `agnt5 mcp check aeo --env <environment>` probes
+the server the way a client does and names the step that fails.
 
 ## Tools
 
@@ -246,7 +255,7 @@ don't. Rank and sentiment come from the extraction call
 
 ## Configuration
 
-Set these in `.env` for `agnt5 dev`, or as secrets for a deployment.
+Set these in `.env` for `agnt5 dev`, or in your host's secret settings where the worker runs.
 
 | Variable | Default | Purpose |
 |---|---|---|
@@ -325,12 +334,12 @@ src/aeo_analyzer/
 
 | Symptom | Cause and fix |
 |---|---|
-| The run fails with "Missing API keys for …" | A model you named has no key. Set the secret and redeploy, or leave that model out. |
+| The run fails with "Missing API keys for …" | A model you named has no key. Set it where the worker runs and restart the worker, or leave that model out. |
 | The run fails with "No provider API key is set" | No provider has a key. Set at least one. |
-| One model's answers all fail with 401 | That provider rejected the key. Replace the secret, then redeploy. |
+| One model's answers all fail with 401 | That provider rejected the key. Replace it, then restart the worker. |
 | Gemini answers fail with 402 | The Gemini project is out of prepaid credits. Top it up in Google AI Studio. |
-| A new secret has no effect | Running workers keep the old value. Deploy again to start new ones. |
-| A client can't connect | Run `agnt5 mcp check aeo --env production`. It names the failing step. |
+| A changed key has no effect | A running worker keeps the value it started with. Restart it. |
+| A client can't connect | Run `agnt5 mcp check aeo --env <environment>`. It names the failing step. |
 | The audit seems stuck | Ask the assistant for the run's status (it calls `get_run`), or open the run in AGNT5 Studio. |
 
 ## Credits

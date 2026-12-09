@@ -15,8 +15,8 @@
 // Replay safety: on resume this function body re-runs from the top. Every
 // line above an AskUser call executes a second time — only the AskUser call
 // itself short-circuits, returning the recorded answer. Anything with a side
-// effect that sits before a pause must therefore go through agnt5.Task or
-// agnt5.Step, which memoize their result and skip the work on the replay
+// effect that sits before a pause must therefore go through agnt5.Step,
+// which memoizes its result and skip the work on the replay
 // pass. Unlike the Python SDK's ctx._is_replay, the Go SDK exposes no replay
 // flag, so there is no way to guard a bare statement — wrapping it is the
 // only option. The Logger calls below are the one deliberate exception: they
@@ -45,12 +45,11 @@ func DeepResearchWorkflow(ctx *agnt5.Context, in DeepResearchInput) (DeepResearc
 
 	// Stage 1: Planning.
 	//
-	// agnt5.Task rather than agnt5.Step: both checkpoint the result, but Task
-	// also emits function.started/function.completed around it, so each stage
-	// renders as a Function node in Studio the way the Python and TypeScript
-	// versions of this template do.
-	researchPlan, err := agnt5.Task(ctx, "plan_research",
-		PlanResearchInput{Topic: topic}, PlanResearch)
+	// Each stage is a step named after its registered function, so it
+	// checkpoints the result and uses that function's retry policy.
+	researchPlan, err := agnt5.Step(ctx, "plan_research", func(stepCtx *agnt5.Context) (string, error) {
+		return PlanResearch(stepCtx, PlanResearchInput{Topic: topic})
+	})
 	if err != nil {
 		return DeepResearchOutput{}, err
 	}
@@ -99,20 +98,22 @@ func DeepResearchWorkflow(ctx *agnt5.Context, in DeepResearchInput) (DeepResearc
 	ctx.Logger().Info("Research plan approved, proceeding to research phase")
 
 	// Stage 3: Research
-	researchFindings, err := agnt5.Task(ctx, "conduct_research",
-		ConductResearchInput{Topic: topic, ResearchPlan: researchPlan}, ConductResearch)
+	researchFindings, err := agnt5.Step(ctx, "conduct_research", func(stepCtx *agnt5.Context) (string, error) {
+		return ConductResearch(stepCtx, ConductResearchInput{Topic: topic, ResearchPlan: researchPlan})
+	})
 	if err != nil {
 		return DeepResearchOutput{}, err
 	}
 	ctx.Logger().Info("Research findings gathered")
 
 	// Stage 4: Write Report
-	finalReport, err := agnt5.Task(ctx, "write_report",
-		WriteReportInput{
+	finalReport, err := agnt5.Step(ctx, "write_report", func(stepCtx *agnt5.Context) (string, error) {
+		return WriteReport(stepCtx, WriteReportInput{
 			Topic:            topic,
 			ResearchPlan:     researchPlan,
 			ResearchFindings: researchFindings,
-		}, WriteReport)
+		})
+	})
 	if err != nil {
 		return DeepResearchOutput{}, err
 	}

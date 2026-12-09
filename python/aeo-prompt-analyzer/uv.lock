@@ -1,5 +1,5 @@
 version = 1
-revision = 3
+revision = 2
 requires-python = ">=3.11"
 resolution-markers = [
     "python_full_version >= '3.12' and sys_platform == 'emscripten'",
@@ -8,7 +8,7 @@ resolution-markers = [
 
 [[package]]
 name = "aeo-prompt-analyzer"
-version = "0.1.0"
+version = "0.1.1"
 source = { editable = "." }
 dependencies = [
     { name = "agnt5" },
@@ -17,13 +17,13 @@ dependencies = [
 
 [package.metadata]
 requires-dist = [
-    { name = "agnt5", specifier = "~=0.16.2" },
+    { name = "agnt5", specifier = "~=0.17.0" },
     { name = "pydantic", specifier = ">=2.7" },
 ]
 
 [[package]]
 name = "agnt5"
-version = "0.16.2"
+version = "0.17.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "docstring-parser" },
@@ -35,11 +35,11 @@ dependencies = [
     { name = "typing-extensions" },
     { name = "websockets" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/56/bf/4102cf22ddc69922bf0b14676b46a09a90ce9fdc1dffb29a1d261b1813e2/agnt5-0.16.2.tar.gz", hash = "sha256:5805d269fdeca89099ea3f79136b693f581ed3687f890a4e9ca58f3e3913376e", size = 1023939, upload-time = "2026-11-30T23:20:32.96Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/1a/06/fa396d2ec6084c7882d991132ba6b1f8a88f2676ac826b3aff048e96de86/agnt5-0.17.0.tar.gz", hash = "sha256:a59e7fa6097344a50e04ca2062d7a1fcfdf9047af249e8cc47092c3d4831e776", size = 1074106, upload-time = "2026-12-05T03:19:38.554Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/3f/c2/6f022be5ccf67c11b2a87487780cf829692c1c63b4ad9dfe52e17cd1d4c9/agnt5-0.16.2-cp310-abi3-macosx_11_0_arm64.whl", hash = "sha256:7d5e3fc52e8875cd5974a2e16a1dc551c13564b2e328a504fd342e773977a146", size = 17083214, upload-time = "2026-11-30T23:20:25.24Z" },
-    { url = "https://files.pythonhosted.org/packages/11/bc/34feb775a04a9964baad876ffa2e667f2bb01528c62a43f1ffc4010a70af/agnt5-0.16.2-cp310-abi3-manylinux_2_28_aarch64.whl", hash = "sha256:9b94a884a2b0cad98fce1b332f7e6bfbe1827f2a2a92cf51f8dd2fad9e8ee3de", size = 19896243, upload-time = "2026-11-30T23:20:27.652Z" },
-    { url = "https://files.pythonhosted.org/packages/97/12/db3132cc6c499612378e1904c79c56ac345eafc8eb25275aa9b197a9745e/agnt5-0.16.2-cp310-abi3-manylinux_2_28_x86_64.whl", hash = "sha256:92a7a40f87b7dbdddb361b944b7e58f8f96d91f220533a47edd64da91956ef32", size = 18926585, upload-time = "2026-11-30T23:20:30.25Z" },
+    { url = "https://files.pythonhosted.org/packages/96/51/8ea8f03741a3b7d6f9a6a456fde0873180488554d18214429f70fbb62ee7/agnt5-0.17.0-cp310-abi3-macosx_11_0_arm64.whl", hash = "sha256:756ae93c2b554ceb02fe59c77e30fd758f1955838b1c0deb05ceb0ed036689ec", size = 17277089, upload-time = "2026-12-05T03:19:31.025Z" },
+    { url = "https://files.pythonhosted.org/packages/6e/bb/251f06968be53f3927f8f8d1d1d343b20be171467fec84239d82d8ecfea2/agnt5-0.17.0-cp310-abi3-manylinux_2_28_aarch64.whl", hash = "sha256:728a879d5ae478a6c0d5cd405df3fd5514b602319ac916f16db34328d93f7394", size = 20138041, upload-time = "2026-12-05T03:19:33.863Z" },
+    { url = "https://files.pythonhosted.org/packages/97/54/5ddcfc0d13d82ee3bd99e5b96b08c8c16821ce40ae8c6c9ca627b5e55dd9/agnt5-0.17.0-cp310-abi3-manylinux_2_28_x86_64.whl", hash = "sha256:ad42a43d5c399f4146ebda47b74e44066301deba860d0f76e2acf86c0fbbd307", size = 19098103, upload-time = "2026-12-05T03:19:36.57Z" },
 ]
 
 [[package]]

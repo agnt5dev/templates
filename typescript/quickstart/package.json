@@ -1,6 +1,6 @@
 {
   "name": "quickstart",
-  "version": "0.2.21",
+  "version": "0.2.22",
   "type": "module",
   "private": true,
   "engines": {
@@ -11,7 +11,7 @@
     "start": "npx tsx app.ts"
   },
   "dependencies": {
-    "@agnt5/sdk": "^0.12.1"
+    "@agnt5/sdk": "^0.13.0"
   },
   "devDependencies": {
     "@types/node": "^22.0.0",

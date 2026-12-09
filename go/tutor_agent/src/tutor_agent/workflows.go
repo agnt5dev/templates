@@ -5,7 +5,6 @@
 package tutor_agent
 
 import (
-	"context"
 	"fmt"
 
 	"github.com/agnt5dev/sdk-go/agnt5"
@@ -25,7 +24,7 @@ func TutorChatWorkflow(ctx *agnt5.Context, in TutorChatInput) (TutorChatOutput, 
 	// Wrapped in a Step so the model call is checkpointed. The triage agent may
 	// hand off to a specialist tutor, which costs a second model round-trip;
 	// without this a worker restart would re-run and re-bill both.
-	result, err := agnt5.Step(ctx, "tutor_triage", func(context.Context) (agnt5.AgentResult, error) {
+	result, err := agnt5.Step(ctx, "tutor_triage", func(*agnt5.Context) (agnt5.AgentResult, error) {
 		return TriageAgent.Run(ctx, agnt5.AgentInput{Message: in.Message})
 	})
 	if err != nil {
