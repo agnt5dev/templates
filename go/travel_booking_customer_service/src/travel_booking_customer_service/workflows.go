@@ -2,8 +2,6 @@
 package travel_booking_customer_service
 
 import (
-	"context"
-
 	"github.com/agnt5dev/sdk-go/agnt5"
 )
 
@@ -36,7 +34,7 @@ func TravelBookingWorkflow(ctx *agnt5.Context, in TravelBookingInput) (TravelBoo
 	// makes up to 8 model round-trips and three SerpAPI calls; without this a
 	// worker restart before the conversation.Append calls below would re-run
 	// and re-bill the entire turn.
-	result, err := agnt5.Step(ctx, "travel_booking_agent_turn", func(context.Context) (agnt5.AgentResult, error) {
+	result, err := agnt5.Step(ctx, "travel_booking_agent_turn", func(*agnt5.Context) (agnt5.AgentResult, error) {
 		return TravelBookingAgent.Run(ctx, agnt5.AgentInput{Messages: messages, Message: in.Message})
 	})
 	if err != nil {

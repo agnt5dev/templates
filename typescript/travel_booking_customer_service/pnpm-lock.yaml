@@ -9,8 +9,8 @@ importers:
   .:
     dependencies:
       '@agnt5/sdk':
-        specifier: ^0.12.1
-        version: 0.12.1
+        specifier: ^0.13.0
+        version: 0.13.0
     devDependencies:
       '@types/node':
         specifier: ^22.0.0
@@ -24,28 +24,28 @@ importers:
 
 packages:
 
-  '@agnt5/sdk-darwin-arm64@0.12.1':
-    resolution: {integrity: sha512-E9FcgKtNy6b/r0G0EIZQ6Dzu6Vjl6bzi/abErHOijwfgWJHOmvt/xxWiJnQo5BJXtghNsEf5GV7VP5+WEx738g==}
+  '@agnt5/sdk-darwin-arm64@0.13.0':
+    resolution: {integrity: sha512-rvN7mvdtfyhKawqJZZQ08NVqJewFC1UZvg3ShP07fNP3Vwp3u5Vg/eUNPctjA/tXmsH5kLOucoVx4amaT9bZkg==}
     engines: {node: '>=18.0.0'}
     cpu: [arm64]
     os: [darwin]
 
-  '@agnt5/sdk-linux-arm64-gnu@0.12.1':
-    resolution: {integrity: sha512-OAIRDnuXfPulHvp2dq+CQkORyRVOgh2qtjsstJYJL0IvItGGlT7tM0Z3DM9pQ9fLLKPvYm7htf2ve1nsxz9XEA==}
+  '@agnt5/sdk-linux-arm64-gnu@0.13.0':
+    resolution: {integrity: sha512-KORF+DiX+p4MBF0dKgYSo+bF9m0/akafEdjrH27uaG7KMw2LNshjDreiDzb6/WtHyfEsxSuzTUvFuNC0FYI+hQ==}
     engines: {node: '>=18.0.0'}
     cpu: [arm64]
     os: [linux]
     libc: [glibc]
 
-  '@agnt5/sdk-linux-x64-gnu@0.12.1':
-    resolution: {integrity: sha512-UJz6+8MeBV7fS05TKUdR9IFXd9/tWo3YHU3Hs+QnfhzK5pKiH3ZhK93GfYBeS5kBfMu0Bja7zz89HOm+u8XNwQ==}
+  '@agnt5/sdk-linux-x64-gnu@0.13.0':
+    resolution: {integrity: sha512-nYsxbTm0vY30Or757ys/ghio/tlQTdF+Y3P+Vjq+D1PaT9x+Au2PFcqEyLctJzejKEN7GIYO4pNRubDLRzRJqQ==}
     engines: {node: '>=18.0.0'}
     cpu: [x64]
     os: [linux]
     libc: [glibc]
 
-  '@agnt5/sdk@0.12.1':
-    resolution: {integrity: sha512-Y+XRxB5IcZknS0AFJGCCtGOgH/bZMGyT807YrZCqB2P9YV5uY6ogsLclkPsuU2pjA/YFUtqdDtb300c0KA5eLA==}
+  '@agnt5/sdk@0.13.0':
+    resolution: {integrity: sha512-3XJO+HGKdtZ9ElGZ8RjHZqPS3n242nwwRucvrN6x8PnmdgpszsqKDu4muAtTgGiSMOooRpnuBAWI056am1Hquw==}
     engines: {node: '>=18.0.0'}
 
   '@esbuild/aix-ppc64@0.28.2':
@@ -377,22 +377,22 @@ packages:
 
 snapshots:
 
-  '@agnt5/sdk-darwin-arm64@0.12.1':
+  '@agnt5/sdk-darwin-arm64@0.13.0':
     optional: true
 
-  '@agnt5/sdk-linux-arm64-gnu@0.12.1':
+  '@agnt5/sdk-linux-arm64-gnu@0.13.0':
     optional: true
 
-  '@agnt5/sdk-linux-x64-gnu@0.12.1':
+  '@agnt5/sdk-linux-x64-gnu@0.13.0':
     optional: true
 
-  '@agnt5/sdk@0.12.1':
+  '@agnt5/sdk@0.13.0':
     dependencies:
       ajv: 8.20.0
     optionalDependencies:
-      '@agnt5/sdk-darwin-arm64': 0.12.1
-      '@agnt5/sdk-linux-arm64-gnu': 0.12.1
-      '@agnt5/sdk-linux-x64-gnu': 0.12.1
+      '@agnt5/sdk-darwin-arm64': 0.13.0
+      '@agnt5/sdk-linux-arm64-gnu': 0.13.0
+      '@agnt5/sdk-linux-x64-gnu': 0.13.0
       better-sqlite3: 11.10.0
 
   '@esbuild/aix-ppc64@0.28.2':

@@ -36,15 +36,15 @@ async def prepare_audit(ctx: FunctionContext, request: dict) -> dict:
         if not available:
             raise ValueError(
                 "No provider API key is set. Set at least one of OPENAI_API_KEY, ANTHROPIC_API_KEY "
-                "or GEMINI_API_KEY with `agnt5 secrets set` (or in .env for agnt5 dev)."
+                "or GEMINI_API_KEY where the worker runs (.env for agnt5 dev), then restart it."
             )
         request = {**request, "models": available}
     audit = AuditRequest.model_validate(request)
     missing = missing_keys(audit.models)
     if missing:
         raise ValueError(
-            "Missing API keys for " + ", ".join(missing) + ". Set them with `agnt5 secrets set` "
-            "(or in .env for agnt5 dev), or leave those models out."
+            "Missing API keys for " + ", ".join(missing) + ". Set them where the worker runs "
+            "(.env for agnt5 dev) and restart it, or leave those models out."
         )
     return {**audit.model_dump(), "skipped_models": skipped}
 

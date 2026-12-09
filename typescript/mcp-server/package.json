@@ -1,6 +1,6 @@
 {
   "name": "mcp-server",
-  "version": "0.1.6",
+  "version": "0.1.7",
   "type": "module",
   "private": true,
   "engines": {
@@ -14,7 +14,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@agnt5/sdk": "^0.12.1",
+    "@agnt5/sdk": "^0.13.0",
     "dotenv": "^16.0.0"
   },
   "devDependencies": {

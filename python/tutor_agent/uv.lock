@@ -4,7 +4,7 @@ requires-python = ">=3.11"
 
 [[package]]
 name = "agnt5"
-version = "0.16.1"
+version = "0.17.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "docstring-parser" },
@@ -16,11 +16,11 @@ dependencies = [
     { name = "typing-extensions" },
     { name = "websockets" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/d1/c8/4ce231567ce067459fdad4e5be3d822aae391c60f641757b5f180cc2054f/agnt5-0.16.1.tar.gz", hash = "sha256:04649dfbdea12e5fbe3fc1797354f387f87422fc9d832f5b470d7e8bac751ed4", size = 1018266, upload-time = "2026-11-21T23:45:06.735Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/1a/06/fa396d2ec6084c7882d991132ba6b1f8a88f2676ac826b3aff048e96de86/agnt5-0.17.0.tar.gz", hash = "sha256:a59e7fa6097344a50e04ca2062d7a1fcfdf9047af249e8cc47092c3d4831e776", size = 1074106, upload-time = "2026-12-05T03:19:38.554Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/6d/07/9d7f3780117785fa938b38c08ab5d4f5953e7f89adc7827b6d8a64178ee2/agnt5-0.16.1-cp310-abi3-macosx_11_0_arm64.whl", hash = "sha256:b724b8fb1a823a6e35cf57572e5a879e0d76c8141152c8caebb9a437e17921ef", size = 17013182, upload-time = "2026-11-21T23:45:00.235Z" },
-    { url = "https://files.pythonhosted.org/packages/9e/73/566ae94f04e650da1dec44a1380a7048dd8c1750273242b31c35a685d4d5/agnt5-0.16.1-cp310-abi3-manylinux_2_28_aarch64.whl", hash = "sha256:b113d1fbf34e260216266200ae28ffca23c8bf82c9debf6026a0e057a028ce95", size = 19856416, upload-time = "2026-11-21T23:45:02.77Z" },
-    { url = "https://files.pythonhosted.org/packages/73/9b/cdf8c64fabd80a8e78eeba3a04fda7825e223f34d0ef9bb1b74d2775893c/agnt5-0.16.1-cp310-abi3-manylinux_2_28_x86_64.whl", hash = "sha256:eccec9bba85c51f2cace9da5c92e8e7f34d529b2f91fdc5bb4198846773763bd", size = 18867256, upload-time = "2026-11-21T23:45:05.071Z" },
+    { url = "https://files.pythonhosted.org/packages/96/51/8ea8f03741a3b7d6f9a6a456fde0873180488554d18214429f70fbb62ee7/agnt5-0.17.0-cp310-abi3-macosx_11_0_arm64.whl", hash = "sha256:756ae93c2b554ceb02fe59c77e30fd758f1955838b1c0deb05ceb0ed036689ec", size = 17277089, upload-time = "2026-12-05T03:19:31.025Z" },
+    { url = "https://files.pythonhosted.org/packages/6e/bb/251f06968be53f3927f8f8d1d1d343b20be171467fec84239d82d8ecfea2/agnt5-0.17.0-cp310-abi3-manylinux_2_28_aarch64.whl", hash = "sha256:728a879d5ae478a6c0d5cd405df3fd5514b602319ac916f16db34328d93f7394", size = 20138041, upload-time = "2026-12-05T03:19:33.863Z" },
+    { url = "https://files.pythonhosted.org/packages/97/54/5ddcfc0d13d82ee3bd99e5b96b08c8c16821ce40ae8c6c9ca627b5e55dd9/agnt5-0.17.0-cp310-abi3-manylinux_2_28_x86_64.whl", hash = "sha256:ad42a43d5c399f4146ebda47b74e44066301deba860d0f76e2acf86c0fbbd307", size = 19098103, upload-time = "2026-12-05T03:19:36.57Z" },
 ]
 
 [[package]]
@@ -555,7 +555,7 @@ wheels = [
 
 [[package]]
 name = "tutor-agent-agnt5"
-version = "1.0.21"
+version = "1.0.22"
 source = { editable = "." }
 dependencies = [
     { name = "agnt5" },
@@ -572,7 +572,7 @@ dev = [
 
 [package.metadata]
 requires-dist = [
-    { name = "agnt5", specifier = "~=0.16.1" },
+    { name = "agnt5", specifier = "~=0.17.0" },
     { name = "black", marker = "extra == 'dev'", specifier = ">=23.0.0" },
     { name = "pytest", marker = "extra == 'dev'", specifier = ">=7.4.0" },
     { name = "pytest-asyncio", marker = "extra == 'dev'", specifier = ">=0.21.0" },
