@@ -24,7 +24,7 @@ func main() {
 
 	model := agnt5.NewOpenAIModel(agnt5.OpenAIConfig{
 		APIKey: os.Getenv("OPENAI_API_KEY"),
-		Model:  "gpt-5-mini",
+		Model:  "gpt-6-sol",
 	})
 
 	if err := tutor_agent.NewAgents(model); err != nil {
